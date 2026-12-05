@@ -77,6 +77,11 @@ app:
         all_pages: "Toutes les pages"
         no_data: "Aucune donnée disponible"
     
+    view:
+        label: "Affichage"
+        list: "Liste"
+        grid: "Vignettes"
+
     sorting:
         by: "Trier par :"
         collector_number: "Numéro de collection"
