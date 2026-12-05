@@ -77,6 +77,11 @@ app:
         all_pages: "All pages"
         no_data: "No data available"
     
+    view:
+        label: "Display"
+        list: "List"
+        grid: "Grid"
+
     sorting:
         by: "Sorting by:"
         collector_number: "Collector Number"

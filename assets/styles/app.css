@@ -181,3 +181,27 @@ ul.pagination {
     user-select: none;
     white-space: nowrap;
 }
+/* Expansion grid view (tiles) */
+.expansion-tile {
+    color: var(--bs-body-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.expansion-tile:hover {
+    color: var(--bs-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.expansion-tile .expansion-tile-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.expansion-tile-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

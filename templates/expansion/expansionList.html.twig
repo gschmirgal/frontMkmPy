@@ -3,6 +3,40 @@
 {% block title %}{{ 'app.expansion.list_title'|trans }} - {{ 'app.title'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>{{ 'app.expansion.list_title'|trans }}</h1>
-    {{ component('list', {data: expansions}) }}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="mb-0">{{ 'app.expansion.list_title'|trans }}</h1>
+
+        <div class="filter-options" role="group" aria-label="{{ 'app.view.label'|trans }}">
+            <input type="radio" class="btn-check" name="expansionView" value="list" id="expansionViewList" autocomplete="off" checked
+                   onchange="setExpansionView(this.value)">
+            <label class="filter-option" for="expansionViewList" title="{{ 'app.view.list'|trans }}">
+                <i class="bi bi-list-ul"></i> {{ 'app.view.list'|trans }}
+            </label>
+
+            <input type="radio" class="btn-check" name="expansionView" value="grid" id="expansionViewGrid" autocomplete="off"
+                   onchange="setExpansionView(this.value)">
+            <label class="filter-option" for="expansionViewGrid" title="{{ 'app.view.grid'|trans }}">
+                <i class="bi bi-grid-3x3-gap"></i> {{ 'app.view.grid'|trans }}
+            </label>
+        </div>
+    </div>
+
+    <div id="expansionListView">
+        {{ component('list', {data: expansions}) }}
+    </div>
+    <div id="expansionGridView" class="d-none">
+        {{ component('grid_icons', {data: expansions}) }}
+    </div>
+
+    <script>
+        window.setExpansionView = function (view) {
+            if (view !== 'grid') view = 'list';
+            localStorage.setItem('expansionViewPreference', view);
+            document.getElementById('expansionListView')?.classList.toggle('d-none', view !== 'list');
+            document.getElementById('expansionGridView')?.classList.toggle('d-none', view !== 'grid');
+            const radio = document.getElementById(view === 'grid' ? 'expansionViewGrid' : 'expansionViewList');
+            if (radio) radio.checked = true;
+        };
+        setExpansionView(localStorage.getItem('expansionViewPreference'));
+    </script>
 {% endblock %}
